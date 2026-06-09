@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+<div id="output" style="white-space:pre-wrap;font-size:11px;max-height:90vh;overflow:auto;"></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+async function main() {
+  const out = document.getElementById('output');
+  out.textContent = 'Loading PDF...';
+  const resp = await fetch('uploads/20260331_resources_dashboard-guidebook_guidebook_02.pdf');
+  const buf = await resp.arrayBuffer();
+  const pdf = await pdfjsLib.getDocument({data: buf}).promise;
+  out.textContent = `Pages: ${pdf.numPages}\n\n`;
+  // Read first 30 pages
+  for (let i = 1; i <= Math.min(30, pdf.numPages); i++) {
+    const page = await pdf.getPage(i);
+    const tc = await page.getTextContent();
+    const text = tc.items.map(it => it.str).join(' ');
+    out.textContent += `=== PAGE ${i} ===\n${text}\n\n`;
+  }
+}
+main().catch(e => { document.getElementById('output').textContent = 'Error: ' + e; });
+</script>
+</body>
+</html>

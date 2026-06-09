@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Neutral Colors" subtitle="Solid Gray 14階調 + コントラスト比アノテーション付き" viewport="700x170" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { margin: 0; padding: 14px 16px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.grid { display: flex; gap: 4px; flex-wrap: wrap; align-items: flex-end; }
+.swatch { display: flex; flex-direction: column; align-items: center; }
+.block { width: 52px; height: 36px; border-radius: 4px; position: relative; }
+.label { font-size: 9px; color: #626264; text-align: center; margin-top: 3px; line-height: 1.3; font-family: monospace; }
+.name { font-weight: 700; color: #000; font-size: 9px; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .07em; text-transform: uppercase; margin: 12px 0 6px; }
+.contrast-tag { position: absolute; top: 2px; right: 2px; font-size: 7px; font-weight: 700; background: rgba(255,255,255,.85); border-radius: 2px; padding: 0 2px; color: #333; }
+.note { font-size: 10px; color: #626264; margin-top: 8px; line-height: 1.5; }
+.note strong { color: #000; }
+</style>
+</head>
+<body>
+
+<div class="section">Neutral — Gray (Solid)</div>
+<div class="grid">
+  <div class="swatch">
+    <div class="block" style="background:#000000"><span class="contrast-tag" style="background:rgba(255,255,255,.9);color:#000">Black</span></div>
+    <div class="label"><div class="name">Black</div><div>#000000</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#1A1A1A"></div>
+    <div class="label"><div class="name">900</div><div>#1A1A1A</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#333333"></div>
+    <div class="label"><div class="name">800</div><div>#333333</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#4D4D4D"></div>
+    <div class="label"><div class="name">700</div><div>#4D4D4D</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#666666"></div>
+    <div class="label"><div class="name">600</div><div>#666666</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#767676; border:1px solid #ccc">
+      <span class="contrast-tag">4.5:1↕</span>
+    </div>
+    <div class="label"><div class="name">536</div><div>#767676</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#6C6C6C">
+      <span class="contrast-tag" style="font-size:7px">3:1↑</span>
+    </div>
+    <div class="label"><div class="name">420</div><div>#6C6C6C</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#999999"></div>
+    <div class="label"><div class="name">400</div><div>#999999</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#CCCCCC"></div>
+    <div class="label"><div class="name">200</div><div>#CCCCCC</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#F2F2F2; border:1px solid #ddd"></div>
+    <div class="label"><div class="name">50</div><div>#F2F2F2</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#F8F8FB; border:1px solid #ddd"></div>
+    <div class="label"><div class="name">Page BG</div><div>#F8F8FB</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#F1F1F4; border:1px solid #ddd"></div>
+    <div class="label"><div class="name">Control</div><div>#F1F1F4</div></div>
+  </div>
+  <div class="swatch">
+    <div class="block" style="background:#FFFFFF; border:1px solid #ddd"></div>
+    <div class="label"><div class="name">White</div><div>#FFFFFF</div></div>
+  </div>
+</div>
+
+<div class="note">
+  <strong>Gray-536</strong> (#767676) = 白・黒どちらに対しても 4.5:1 以上のコントラスト比を確保（テキスト要件）<br>
+  <strong>Gray-420</strong> = 白に対して 3:1 以上（非テキスト要件）
+</div>
+
+</body></html>

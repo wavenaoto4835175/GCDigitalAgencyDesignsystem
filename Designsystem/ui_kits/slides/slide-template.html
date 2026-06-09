@@ -1,0 +1,225 @@
+<!-- @dsCard group="Brand" name="Slide Master" subtitle="ロゴ右下・タイトル以外の全スライド" viewport="1280x720" -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スライドテンプレート — GC+デジ庁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  deck-stage:not(:defined) { visibility: hidden; }
+
+  :root {
+    --brand:        #10A840;  /* logo green */
+    --primary:      #0B7A34;  /* AA green */
+    --ink:          #000000;
+    --label:        #626264;
+    --page:         #F8F8FB;
+    --surface:      #FFFFFF;
+    --line:         #E0E0E4;
+    --brand-50:     #EDFAF1;
+    --brand-200:    #C2ECD0;
+  }
+
+  * { box-sizing: border-box; }
+
+  deck-stage { background: #1a1a1a; }
+
+  section {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--page);
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    overflow: hidden;
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     SLIDE MASTER — logo bottom-right on EVERY slide except the
+     first (title). Implemented as a ::after watermark on each
+     slotted <section>, so it's automatic for any new slide.
+     Add `data-no-logo` to a section to suppress it.
+  ═══════════════════════════════════════════════════════════════ */
+  section:not(:first-of-type):not([data-no-logo])::after {
+    content: "";
+    position: absolute;
+    right: 64px;
+    bottom: 52px;
+    width: 248px;
+    height: 57px;
+    background: url("../../assets/logo-greencross.png") no-repeat right bottom;
+    background-size: contain;
+    opacity: 0.92;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  /* ── Shared layout primitives ─────────────────────────────── */
+  .pad     { position: absolute; inset: 0; padding: 96px 120px 132px; display: flex; flex-direction: column; }
+  .eyebrow { font-size: 24px; font-weight: 700; color: var(--primary); letter-spacing: 0.08em; margin: 0 0 20px; }
+  .h1      { font-size: 72px; font-weight: 700; line-height: 1.32; letter-spacing: 0.01em; margin: 0; }
+  .h2      { font-size: 52px; font-weight: 700; line-height: 1.4;  letter-spacing: 0.01em; margin: 0; }
+  .lead    { font-size: 30px; line-height: 1.7; color: #333; margin: 28px 0 0; max-width: 1280px; }
+  .rule    { width: 96px; height: 6px; background: var(--brand); border-radius: 3px; margin: 0 0 36px; }
+
+  .pagenum {
+    position: absolute; left: 120px; bottom: 56px;
+    font-family: 'Noto Sans Mono', monospace; font-size: 22px; color: var(--label);
+  }
+
+  /* ── Title slide ──────────────────────────────────────────── */
+  .title-slide { background: var(--surface); }
+  .title-wrap  { position: absolute; inset: 0; padding: 120px; display: flex; flex-direction: column; justify-content: center; }
+  .title-logo  { width: 420px; height: auto; margin-bottom: 72px; }
+  .title-main  { font-size: 84px; font-weight: 700; line-height: 1.3; letter-spacing: 0.01em; margin: 0; }
+  .title-accent{ color: var(--primary); }
+  .title-sub   { font-size: 32px; color: var(--label); margin: 40px 0 0; }
+  .title-band  { position: absolute; left: 0; bottom: 0; width: 100%; height: 16px; background: var(--brand); }
+  .title-meta  { position: absolute; right: 120px; bottom: 72px; text-align: right; font-size: 24px; color: var(--label); font-family: 'Noto Sans Mono', monospace; }
+
+  /* ── Section divider ──────────────────────────────────────── */
+  .divider { background: var(--brand-50); }
+  .divider .pad { justify-content: center; }
+  .divider .num { font-family: 'Noto Sans Mono', monospace; font-size: 32px; font-weight: 700; color: var(--brand); margin: 0 0 20px; }
+
+  /* ── Agenda list ──────────────────────────────────────────── */
+  .agenda-list { list-style: none; margin: 48px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-width: 1400px; }
+  .agenda-list li { display: flex; align-items: baseline; gap: 32px; padding: 28px 8px; border-bottom: 1px solid var(--line); font-size: 34px; }
+  .agenda-list .n  { font-family: 'Noto Sans Mono', monospace; font-weight: 700; color: var(--brand); font-size: 28px; width: 56px; flex-shrink: 0; }
+
+  /* ── Content: two column ─────────────────────────────────── */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; margin-top: 52px; flex: 1; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 48px; display: flex; flex-direction: column; }
+  .card h3 { font-size: 32px; font-weight: 700; margin: 0 0 18px; }
+  .card p  { font-size: 26px; line-height: 1.7; color: #333; margin: 0; }
+  .card .ic { width: 56px; height: 56px; border-radius: 12px; background: var(--brand-50); border: 1.5px solid var(--brand-200); margin-bottom: 28px; display: flex; align-items: center; justify-content: center; }
+  .card .ic span { width: 22px; height: 22px; border-radius: 5px; background: var(--brand); }
+
+  /* ── Data slide ───────────────────────────────────────────── */
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; }
+  .kpi  { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 40px 44px; }
+  .kpi.feat { background: var(--primary); border-color: transparent; }
+  .kpi .kl { font-size: 24px; color: var(--label); margin: 0 0 16px; }
+  .kpi.feat .kl { color: rgba(255,255,255,0.8); }
+  .kpi .kv { font-family: 'Noto Sans Mono', monospace; font-size: 68px; font-weight: 700; line-height: 1; }
+  .kpi.feat .kv { color: #fff; }
+  .kpi .ku { font-size: 28px; color: var(--label); font-weight: 400; }
+  .kpi.feat .ku { color: rgba(255,255,255,0.8); }
+  .kpi .kd { font-size: 24px; color: var(--primary); margin-top: 18px; }
+  .kpi.feat .kd { color: #99F2FF; }
+  .kpi .kd.flat { color: var(--label); }
+
+  /* ── Closing ──────────────────────────────────────────────── */
+  .closing { background: var(--surface); }
+  .closing .pad { justify-content: center; align-items: flex-start; }
+  .closing .big { font-size: 76px; font-weight: 700; line-height: 1.35; margin: 0; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    section[data-deck-active] .anim {
+      animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both;
+    }
+    section[data-deck-active] .anim:nth-child(2) { animation-delay: .08s; }
+    section[data-deck-active] .anim:nth-child(3) { animation-delay: .16s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+  }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080">
+
+  <!-- 1 — TITLE (no master logo: logo is part of the title composition) -->
+  <section class="title-slide" data-label="表紙">
+    <div class="title-wrap">
+      <img class="title-logo" src="../../assets/logo-greencross.png" alt="株式会社グリーンクロス">
+      <h1 class="title-main">安全衛生ダッシュボード<br><span class="title-accent">2026年度 事業報告</span></h1>
+      <p class="title-sub">データで支える、現場の安全。</p>
+    </div>
+    <div class="title-meta">2026年6月6日<br>経営企画部</div>
+    <div class="title-band"></div>
+  </section>
+
+  <!-- 2 — SECTION DIVIDER -->
+  <section class="divider" data-label="章扉">
+    <div class="pad">
+      <div class="num">01</div>
+      <div class="rule"></div>
+      <h2 class="h2">本年度の概況</h2>
+    </div>
+    <div class="pagenum">02</div>
+  </section>
+
+  <!-- 3 — AGENDA -->
+  <section data-label="アジェンダ">
+    <div class="pad">
+      <p class="eyebrow">AGENDA</p>
+      <h2 class="h2">本日お話しすること</h2>
+      <ol class="agenda-list">
+        <li class="anim"><span class="n">01</span>本年度の概況</li>
+        <li class="anim"><span class="n">02</span>主要指標の推移</li>
+        <li class="anim"><span class="n">03</span>次年度に向けた重点施策</li>
+      </ol>
+    </div>
+    <div class="pagenum">03</div>
+  </section>
+
+  <!-- 4 — TWO-COLUMN CONTENT -->
+  <section data-label="コンテンツ">
+    <div class="pad">
+      <p class="eyebrow">APPROACH</p>
+      <h2 class="h2">2つの基本方針</h2>
+      <div class="cols">
+        <div class="card anim">
+          <div class="ic"><span></span></div>
+          <h3>現場データの可視化</h3>
+          <p>各事業所の安全指標をリアルタイムで集約し、関係者間で正しい共通認識を持てる状態をつくります。</p>
+        </div>
+        <div class="card anim">
+          <div class="ic"><span></span></div>
+          <h3>予防的な意思決定</h3>
+          <p>過去の傾向から리スクの兆候を早期に捉え、事故が起きる前に手を打てる体制へと転換します。</p>
+        </div>
+      </div>
+    </div>
+    <div class="pagenum">04</div>
+  </section>
+
+  <!-- 5 — DATA / KPI -->
+  <section data-label="データ">
+    <div class="pad">
+      <p class="eyebrow">KEY METRICS</p>
+      <h2 class="h2">主要指標（2026年3月末）</h2>
+      <div class="kpis">
+        <div class="kpi feat anim">
+          <p class="kl">無災害達成事業所</p>
+          <div class="kv">142<span class="ku"> 拠点</span></div>
+          <p class="kd">前年比 +12 拠点</p>
+        </div>
+        <div class="kpi anim">
+          <p class="kl">安全点検実施率</p>
+          <div class="kv">98.2<span class="ku">%</span></div>
+          <p class="kd">前年比 +3.4pt</p>
+        </div>
+        <div class="kpi anim">
+          <p class="kl">改善要望 対応中</p>
+          <div class="kv">1,203<span class="ku"> 件</span></div>
+          <p class="kd flat">前月比 −142 件</p>
+        </div>
+      </div>
+    </div>
+    <div class="pagenum">05</div>
+  </section>
+
+  <!-- 6 — CLOSING -->
+  <section class="closing" data-label="まとめ">
+    <div class="pad">
+      <div class="rule"></div>
+      <p class="big anim">誰一人取り残さない、<br>安全な現場づくりを。</p>
+    </div>
+    <div class="pagenum">06</div>
+  </section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>

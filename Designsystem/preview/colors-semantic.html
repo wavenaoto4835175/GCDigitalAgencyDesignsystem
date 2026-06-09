@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Colors" name="Semantic Colors" subtitle="Text, link, status and background semantic tokens" viewport="700x200" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.row { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+.block { width: 40px; height: 40px; border-radius: 6px; flex-shrink: 0; }
+.info { font-size: 11px; line-height: 1.5; }
+.name { font-weight: 700; color: #000; }
+.hex  { color: #626264; font-family: monospace; font-size: 10px; }
+.desc { color: #4D4D4D; font-size: 10px; }
+.divider { height: 1px; background: #E0E0E4; margin: 12px 0; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+</style>
+</head>
+<body>
+<div class="cols">
+  <div>
+    <div class="row"><div class="block" style="background:#000000"></div><div class="info"><div class="name">Text Primary</div><div class="hex">#000000</div><div class="desc">本文・見出し</div></div></div>
+    <div class="row"><div class="block" style="background:#626264; border:1px solid #E0E0E4"></div><div class="info"><div class="name">Text Label</div><div class="hex">#626264</div><div class="desc">補足・ラベル</div></div></div>
+    <div class="row"><div class="block" style="background:#999999"></div><div class="info"><div class="name">Text Disabled</div><div class="hex">#999999</div><div class="desc">無効状態</div></div></div>
+    <div class="row"><div class="block" style="background:#FFFFFF; border:1px solid #E0E0E4"></div><div class="info"><div class="name">Text White</div><div class="hex">#FFFFFF</div><div class="desc">暗背景上のテキスト</div></div></div>
+  </div>
+  <div>
+    <div class="row"><div class="block" style="background:#10A840"></div><div class="info"><div class="name">Brand / Logo</div><div class="hex">#10A840</div><div class="desc">グリーンクロス ブランド緑</div></div></div>
+    <div class="row"><div class="block" style="background:#0B7A34"></div><div class="info"><div class="name">Primary</div><div class="hex">#0B7A34</div><div class="desc">主要操作・ボタン (AA)</div></div></div>
+    <div class="row"><div class="block" style="background:#0B7A34"></div><div class="info"><div class="name">Link Default</div><div class="hex">#0B7A34</div><div class="desc">リンク通常色</div></div></div>
+    <div class="row"><div class="block" style="background:#7B30D0"></div><div class="info"><div class="name">Link Visited</div><div class="hex">#7B30D0</div><div class="desc">訪問済みリンク</div></div></div>
+    <div class="row"><div class="block" style="background:#10A840"></div><div class="info"><div class="name">Link Hover</div><div class="hex">#10A840</div><div class="desc">ホバー状態</div></div></div>
+    <div class="divider"></div>
+    <div class="row"><div class="block" style="background:#197A4B"></div><div class="info"><div class="name">Success</div><div class="hex">#197A4B</div><div class="desc">成功・完了</div></div></div>
+    <div class="row"><div class="block" style="background:#CE0000"></div><div class="info"><div class="name">Error</div><div class="hex">#CE0000</div><div class="desc">エラー・警告</div></div></div>
+    <div class="row"><div class="block" style="background:#A58000"></div><div class="info"><div class="name">Warning</div><div class="hex">#A58000</div><div class="desc">注意・警告</div></div></div>
+  </div>
+</div>
+</body></html>

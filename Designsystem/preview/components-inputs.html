@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Form Inputs" subtitle="Text input, select, checkbox, radio, textarea — all states" viewport="700x280" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .08em; text-transform: uppercase; margin: 12px 0 6px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: #333; margin-bottom: 4px; }
+.field input, .field select, .field textarea {
+  display: block; width: 100%; max-width: 280px;
+  font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: #000;
+  background: #fff; border: 1.5px solid #CCCCCC; border-radius: 8px;
+  padding: 8px 12px; outline: none; transition: border-color 150ms;
+  box-sizing: border-box;
+}
+.field input:focus, .field select:focus { border-color: #0B7A34; box-shadow: 0 0 0 3px #EDFAF1; }
+.field input.error { border-color: #CE0000; }
+.field input.success { border-color: #197A4B; }
+.helper { font-size: 11px; color: #626264; margin-top: 3px; }
+.error-msg { font-size: 11px; color: #CE0000; margin-top: 3px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+/* Checkbox & Radio */
+.check-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 13px; }
+input[type=checkbox], input[type=radio] { accent-color: #0B7A34; width: 16px; height: 16px; }
+</style>
+</head>
+<body>
+<div class="cols">
+<div>
+  <div class="section">Text Input</div>
+  <div class="field">
+    <label>氏名</label>
+    <input type="text" placeholder="例：山田 太郎">
+    <div class="helper">姓と名の間にスペースを入力してください</div>
+  </div>
+  <div class="field">
+    <label>エラー状態</label>
+    <input type="text" class="error" value="不正な入力値">
+    <div class="error-msg">入力内容を確認してください</div>
+  </div>
+  <div class="field">
+    <label>成功状態</label>
+    <input type="text" class="success" value="正しい入力">
+  </div>
+
+  <div class="section">Select</div>
+  <div class="field">
+    <label>都道府県</label>
+    <select>
+      <option>選択してください</option>
+      <option>東京都</option>
+      <option>大阪府</option>
+      <option>愛知県</option>
+    </select>
+  </div>
+</div>
+
+<div>
+  <div class="section">Checkbox</div>
+  <div class="field">
+    <div class="check-row"><input type="checkbox" checked> データの公開に同意する</div>
+    <div class="check-row"><input type="checkbox"> メール通知を受け取る</div>
+    <div class="check-row"><input type="checkbox" disabled> 無効な選択肢</div>
+  </div>
+
+  <div class="section">Radio</div>
+  <div class="field">
+    <div class="check-row"><input type="radio" name="r" checked> 月次レポート</div>
+    <div class="check-row"><input type="radio" name="r"> 週次レポート</div>
+    <div class="check-row"><input type="radio" name="r"> 日次レポート</div>
+  </div>
+
+  <div class="section">Textarea</div>
+  <div class="field">
+    <label>備考</label>
+    <textarea rows="3" placeholder="その他の情報をご記入ください" style="resize:vertical;max-width:240px"></textarea>
+  </div>
+</div>
+</div>
+</body></html>

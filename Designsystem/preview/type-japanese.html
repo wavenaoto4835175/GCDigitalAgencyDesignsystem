@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Type" name="Japanese Typography" subtitle="Font weights, Noto Sans Mono, mixed script, line height" viewport="700x240" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px 20px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #E0E0E4; }
+.row:last-child { border-bottom: none; }
+.label { width: 80px; font-size: 10px; color: #626264; font-weight: 700; flex-shrink: 0; }
+.value { font-size: 10px; color: #999; font-family: monospace; width: 100px; flex-shrink: 0; }
+.demo { flex: 1; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 4px; }
+</style>
+</head>
+<body>
+<div class="section">Font Weights</div>
+<div class="row">
+  <div class="label">Regular</div>
+  <div class="value">400</div>
+  <div class="demo" style="font-weight:400;font-size:15px">誰一人取り残されない、人に優しいデジタル化</div>
+</div>
+<div class="row">
+  <div class="label">Medium</div>
+  <div class="value">500</div>
+  <div class="demo" style="font-weight:500;font-size:15px">誰一人取り残されない、人に優しいデジタル化</div>
+</div>
+<div class="row">
+  <div class="label">Bold</div>
+  <div class="value">700</div>
+  <div class="demo" style="font-weight:700;font-size:15px">誰一人取り残されない、人に優しいデジタル化</div>
+</div>
+
+<div class="section">Noto Sans Mono</div>
+<div class="row">
+  <div class="label">Code</div>
+  <div class="value">400</div>
+  <div class="demo" style="font-family:'Noto Sans Mono',monospace;font-size:13px;color:#333">123,456 / 2024-04-01 / #0B7A34</div>
+</div>
+<div class="row">
+  <div class="label">Code Bold</div>
+  <div class="value">700</div>
+  <div class="demo" style="font-family:'Noto Sans Mono',monospace;font-size:13px;font-weight:700;color:#333">42,381 件 / 98.2%</div>
+</div>
+
+<div class="section">Mixed Script</div>
+<div class="row">
+  <div class="label">JP + Latin</div>
+  <div class="value">16px</div>
+  <div class="demo" style="font-size:15px;line-height:1.7">デジタル庁は2021年9月1日、Digital Agency として設立されました。</div>
+</div>
+<div class="row">
+  <div class="label">Line Height</div>
+  <div class="value">1.7 (JP)</div>
+  <div class="demo" style="font-size:13px;line-height:1.7;max-width:360px">日本語の本文テキストは行間を広めに設定します（line-height: 1.7〜1.9）。これにより、漢字・ひらがな・カタカナが混在するテキストの視認性が向上します。</div>
+</div>
+</body></html>

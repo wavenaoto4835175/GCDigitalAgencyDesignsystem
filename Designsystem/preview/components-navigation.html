@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Navigation Patterns" subtitle="Header nav, breadcrumb, sidebar, tabs, pagination" viewport="700x280" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 0; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .08em; text-transform: uppercase; padding: 12px 16px 6px; }
+
+/* Header nav */
+.header { background: #fff; border-bottom: 1px solid #E0E0E4; display: flex; align-items: center; gap: 0; padding: 0 16px; height: 48px; }
+.header-logo { font-size: 13px; font-weight: 700; color: #000; margin-right: 24px; white-space: nowrap; }
+.nav-link { font-size: 13px; color: #333; padding: 0 12px; height: 48px; display: flex; align-items: center; text-decoration: none; border-bottom: 3px solid transparent; transition: all 150ms; }
+.nav-link.active { color: #0B7A34; border-bottom-color: #0B7A34; font-weight: 700; }
+.nav-link:hover { color: #0B7A34; }
+.header-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; background: #C2ECD0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #0B7A34; }
+
+/* Breadcrumb */
+.breadcrumb { display: flex; align-items: center; gap: 4px; font-size: 12px; padding: 8px 16px; }
+.bc-item { color: #0B7A34; text-decoration: underline; cursor: pointer; }
+.bc-sep { color: #999; }
+.bc-current { color: #333; }
+
+/* Sidebar */
+.sidebar { background: #fff; border-right: 1px solid #E0E0E4; width: 180px; padding: 8px 0; }
+.sidebar-item { display: flex; align-items: center; gap: 10px; padding: 8px 16px; font-size: 13px; color: #333; cursor: pointer; transition: background 150ms; }
+.sidebar-item.active { background: #EDFAF1; color: #0B7A34; font-weight: 700; border-right: 3px solid #0B7A34; }
+.sidebar-item:hover:not(.active) { background: #F1F1F4; }
+.sidebar-icon { width: 16px; height: 16px; border-radius: 3px; background: currentColor; opacity: .35; flex-shrink: 0; }
+
+/* Tabs */
+.tabs { display: flex; border-bottom: 1px solid #E0E0E4; padding: 0 16px; background: #fff; }
+.tab { padding: 10px 16px; font-size: 13px; color: #626264; cursor: pointer; border-bottom: 3px solid transparent; transition: all 150ms; white-space: nowrap; }
+.tab.active { color: #0B7A34; border-bottom-color: #0B7A34; font-weight: 700; }
+.tab:hover:not(.active) { color: #333; }
+
+/* Pagination */
+.pagination { display: flex; gap: 4px; align-items: center; padding: 12px 16px; }
+.page-btn { width: 32px; height: 32px; border-radius: 4px; border: 1px solid #CCCCCC; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; cursor: pointer; color: #333; }
+.page-btn.active { background: #0B7A34; color: #fff; border-color: #0B7A34; font-weight: 700; }
+.page-btn.arrow { color: #0B7A34; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="section">Header Navigation</div>
+<div class="header">
+  <div class="header-logo">デジタル庁</div>
+  <a class="nav-link active" href="#">ダッシュボード</a>
+  <a class="nav-link" href="#">データ一覧</a>
+  <a class="nav-link" href="#">レポート</a>
+  <a class="nav-link" href="#">設定</a>
+  <div class="header-right"><div class="avatar">山</div></div>
+</div>
+
+<div class="section">Breadcrumb</div>
+<div class="breadcrumb">
+  <span class="bc-item">ホーム</span>
+  <span class="bc-sep">›</span>
+  <span class="bc-item">データ一覧</span>
+  <span class="bc-sep">›</span>
+  <span class="bc-current">マイナンバーカード統計</span>
+</div>
+
+<div style="display:flex; margin: 0 0 0 0;">
+  <div>
+    <div class="section">Sidebar Nav</div>
+    <div class="sidebar">
+      <div class="sidebar-item active"><div class="sidebar-icon"></div>概要</div>
+      <div class="sidebar-item"><div class="sidebar-icon"></div>指標一覧</div>
+      <div class="sidebar-item"><div class="sidebar-icon"></div>グラフ</div>
+      <div class="sidebar-item"><div class="sidebar-icon"></div>データ出力</div>
+      <div class="sidebar-item"><div class="sidebar-icon"></div>設定</div>
+    </div>
+  </div>
+  <div style="flex:1">
+    <div class="section">Tabs</div>
+    <div class="tabs">
+      <div class="tab active">月次</div>
+      <div class="tab">週次</div>
+      <div class="tab">日次</div>
+      <div class="tab">カスタム</div>
+    </div>
+    <div class="section">Pagination</div>
+    <div class="pagination">
+      <div class="page-btn arrow">‹</div>
+      <div class="page-btn">1</div>
+      <div class="page-btn active">2</div>
+      <div class="page-btn">3</div>
+      <div class="page-btn">…</div>
+      <div class="page-btn">12</div>
+      <div class="page-btn arrow">›</div>
+    </div>
+  </div>
+</div>
+</body></html>

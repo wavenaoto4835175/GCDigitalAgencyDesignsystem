@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<!-- @dsCard group="UI Kit — Dashboard" name="Dashboard UI Kit" subtitle="Interactive dashboard prototype — マイナンバーカード交付状況" viewport="1200x680" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ダッシュボード — デジタル庁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif;
+  background: #F8F8FB; color: #000; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState } = React;
+
+/* ═══════════════════════════════════════════════════════════
+   HEADER
+══════════════════════════════════════════════════════════════ */
+function DashboardHeader({ activeNav = 'dashboard' }) {
+  const navItems = [
+    { id: 'dashboard', label: 'ダッシュボード' },
+    { id: 'data',      label: 'データ一覧' },
+    { id: 'reports',   label: 'レポート' },
+    { id: 'settings',  label: '設定' },
+  ];
+  return (
+    <header style={{
+      background:'#fff', borderBottom:'1px solid #E0E0E4',
+      display:'flex', alignItems:'center', padding:'0 24px',
+      height:52, position:'sticky', top:0, zIndex:100, flexShrink:0,
+    }}>
+      <div style={{fontSize:15,fontWeight:700,color:'#000',marginRight:32,display:'flex',alignItems:'center',gap:8}}>
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect width="22" height="22" rx="4" fill="#10A840"/>
+          <path d="M5 11h12M13 6l6 5-6 5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        デジタル庁
+      </div>
+      <nav style={{display:'flex', alignItems:'stretch', height:52}}>
+        {navItems.map(item => (
+          <a key={item.id} href="#" style={{
+            fontSize:13, color: activeNav===item.id ? '#0B7A34' : '#333',
+            padding:'0 14px', height:52, display:'flex', alignItems:'center',
+            borderBottom: activeNav===item.id ? '3px solid #0B7A34' : '3px solid transparent',
+            fontWeight: activeNav===item.id ? 700 : 400,
+            whiteSpace:'nowrap',
+          }}>{item.label}</a>
+        ))}
+      </nav>
+      <div style={{marginLeft:'auto', display:'flex', alignItems:'center', gap:8}}>
+        <div style={{
+          width:30,height:30,borderRadius:'50%',background:'#C2ECD0',
+          display:'flex',alignItems:'center',justifyContent:'center',
+          fontSize:12,fontWeight:700,color:'#0B7A34',
+        }}>山</div>
+      </div>
+    </header>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FILTER BAR
+══════════════════════════════════════════════════════════════ */
+function FilterBar({ period, onPeriodChange, title }) {
+  const periods = ['全期間', '2024年度', '2023年度', '2022年度'];
+  return (
+    <div style={{
+      background:'#fff', borderBottom:'1px solid #E0E0E4',
+      padding:'14px 24px', display:'flex',
+      justifyContent:'space-between', alignItems:'flex-end',
+      gap:16, flexWrap:'wrap',
+    }}>
+      <div>
+        <div style={{fontSize:18, fontWeight:700, color:'#000'}}>{title}</div>
+        <div style={{fontSize:11, color:'#999', marginTop:2}}>最終更新：2026年3月31日</div>
+      </div>
+      <div style={{display:'flex', alignItems:'center', gap:10}}>
+        <div style={{display:'flex', gap:4}}>
+          {periods.map(p => (
+            <button key={p} onClick={() => onPeriodChange && onPeriodChange(p)} style={{
+              fontFamily:'inherit', fontSize:12, padding:'5px 12px',
+              borderRadius:9999, border:'1px solid',
+              borderColor: period===p ? '#0B7A34' : '#CCCCCC',
+              background: period===p ? '#0B7A34' : '#fff',
+              color: period===p ? '#fff' : '#333',
+              cursor:'pointer', fontWeight: period===p ? 700 : 400,
+              whiteSpace:'nowrap',
+            }}>{p}</button>
+          ))}
+        </div>
+        <button style={{
+          fontFamily:'inherit', fontSize:12, display:'flex', alignItems:'center',
+          padding:'6px 12px', borderRadius:8, border:'1.5px solid #0B7A34',
+          background:'transparent', color:'#0B7A34', cursor:'pointer', fontWeight:500,
+        }}>
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" style={{marginRight:5}}>
+            <path d="M7 2v7M4 7l3 3 3-3M2 11h10" stroke="#0B7A34" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          データ出力
+        </button>
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   KPI CARD
+══════════════════════════════════════════════════════════════ */
+function KPICard({ label, value, unit='', delta, deltaPositive, highlight=false, color='#0B7A34' }) {
+  const bg = highlight ? color : '#fff';
+  const fg = highlight ? '#fff' : '#000';
+  const labelColor = highlight ? 'rgba(255,255,255,0.75)' : '#626264';
+  const deltaColor = highlight
+    ? (deltaPositive ? '#99F2FF' : 'rgba(255,255,255,0.7)')
+    : (deltaPositive ? '#197A4B' : '#626264');
+  return (
+    <div style={{
+      background:bg, borderRadius:8,
+      border:`1px solid ${highlight ? 'transparent' : '#E0E0E4'}`,
+      padding:16, display:'flex', flexDirection:'column', gap:4,
+    }}>
+      <div style={{fontSize:12, color:labelColor, lineHeight:1.4}}>{label}</div>
+      <div style={{display:'flex', alignItems:'baseline', gap:4}}>
+        <div style={{fontFamily:"'Noto Sans Mono',monospace", fontSize:28, fontWeight:700, lineHeight:1.1, color:fg}}>{value}</div>
+        {unit && <div style={{fontSize:14, color: highlight ? 'rgba(255,255,255,0.75)' : '#626264'}}>{unit}</div>}
+      </div>
+      {delta && (
+        <div style={{fontSize:12, fontWeight:500, color:deltaColor, marginTop:2}}>
+          {deltaPositive ? '▲' : '▼'} {delta}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHARTS
+══════════════════════════════════════════════════════════════ */
+function BarChart({ data, color='#0B7A34', height=120, yLabel='' }) {
+  const max = Math.max(...data.map(d => d.value));
+  return (
+    <div style={{width:'100%'}}>
+      {yLabel && <div style={{fontSize:10,color:'#999',marginBottom:4}}>{yLabel}</div>}
+      <div style={{display:'flex',alignItems:'flex-end',gap:3,height,borderBottom:'1px solid #E0E0E4'}}>
+        {data.map((d,i) => (
+          <div key={i} style={{flex:1,display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'flex-end',gap:2}}>
+            <div style={{fontSize:9,color:'#626264',fontFamily:'Noto Sans Mono,monospace',whiteSpace:'nowrap'}}>
+              {d.value >= 100 ? d.value+'万' : d.value}
+            </div>
+            <div style={{
+              width:'100%', minHeight:3, borderRadius:'3px 3px 0 0',
+              height:`${(d.value/max)*(height-24)}px`,
+              background: d.highlight ? '#FFC700' : color,
+            }}/>
+          </div>
+        ))}
+      </div>
+      <div style={{display:'flex',gap:3,marginTop:4}}>
+        {data.map((d,i) => (
+          <div key={i} style={{flex:1,fontSize:9,color:'#999',textAlign:'center',overflow:'hidden',whiteSpace:'nowrap'}}>{d.label}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function LineChart({ series, height=120, colors=['#0B7A34','#CCCCCC'] }) {
+  const allVals = series.flatMap(s => s.data.map(d => d.value));
+  const max = Math.max(...allVals), min = Math.min(...allVals);
+  const range = max - min || 1;
+  const labels = series[0]?.data.map(d => d.label) || [];
+  const W=300, H=height-20;
+  const pts = (data) => data.map((d,i) => {
+    const x=(i/(data.length-1))*W;
+    const y=H-((d.value-min)/range)*H;
+    return `${x},${y}`;
+  }).join(' ');
+  return (
+    <div style={{width:'100%'}}>
+      <svg viewBox={`0 0 ${W} ${H+4}`} style={{width:'100%',height,overflow:'visible'}}>
+        {series.map((s,si) => (
+          <polyline key={si} points={pts(s.data)} fill="none"
+            stroke={colors[si%colors.length]} strokeWidth="2"
+            strokeLinejoin="round" strokeLinecap="round"/>
+        ))}
+        {series.map((s,si) => s.data.map((d,i) => {
+          const x=(i/(s.data.length-1))*W;
+          const y=H-((d.value-min)/range)*H;
+          return <circle key={`${si}-${i}`} cx={x} cy={y} r="3" fill={colors[si%colors.length]}/>;
+        }))}
+      </svg>
+      <div style={{display:'flex',gap:3,marginTop:2}}>
+        {labels.map((l,i)=>(
+          <div key={i} style={{flex:1,fontSize:9,color:'#999',textAlign:'center',overflow:'hidden',whiteSpace:'nowrap'}}>{l}</div>
+        ))}
+      </div>
+      {series.length>1 && (
+        <div style={{display:'flex',gap:12,marginTop:6}}>
+          {series.map((s,si)=>(
+            <div key={si} style={{display:'flex',alignItems:'center',gap:5,fontSize:10,color:'#626264'}}>
+              <div style={{width:16,height:2,background:colors[si%colors.length],borderRadius:2}}/>
+              {s.name}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DonutChart({ segments, size=90 }) {
+  const total = segments.reduce((s,d)=>s+d.value,0);
+  const r=28, cx=40, cy=40, circ=2*Math.PI*r;
+  let cum=0;
+  return (
+    <div style={{display:'flex',alignItems:'center',gap:14}}>
+      <svg width={size} height={size} viewBox="0 0 80 80">
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#F1F1F4" strokeWidth="12"/>
+        {segments.map((s,i)=>{
+          const dash=(s.value/total)*circ, gap=circ-dash;
+          const off=-cum/total*circ+circ*0.25;
+          cum+=s.value;
+          return <circle key={i} cx={cx} cy={cy} r={r} fill="none"
+            stroke={s.color} strokeWidth="12"
+            strokeDasharray={`${dash} ${gap}`}
+            strokeDashoffset={off}
+            style={{transform:'rotate(-90deg)',transformOrigin:'40px 40px'}}/>;
+        })}
+      </svg>
+      <div style={{display:'flex',flexDirection:'column',gap:5}}>
+        {segments.map((s,i)=>(
+          <div key={i} style={{display:'flex',alignItems:'center',gap:6,fontSize:11,color:'#333'}}>
+            <div style={{width:10,height:10,borderRadius:2,background:s.color,flexShrink:0}}/>
+            {s.label}
+            <span style={{fontFamily:'Noto Sans Mono,monospace',fontWeight:700,marginLeft:4}}>
+              {((s.value/total)*100).toFixed(1)}%
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CARD WRAPPER
+══════════════════════════════════════════════════════════════ */
+function Card({ title, subtitle, children, style={} }) {
+  return (
+    <div style={{background:'#fff',borderRadius:8,border:'1px solid #E0E0E4',padding:16,display:'flex',flexDirection:'column',gap:12,...style}}>
+      {title && (
+        <div>
+          <div style={{fontSize:13,fontWeight:700,color:'#000'}}>{title}</div>
+          {subtitle && <div style={{fontSize:11,color:'#999',marginTop:2}}>{subtitle}</div>}
+        </div>
+      )}
+      {children}
+    </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DATA
+══════════════════════════════════════════════════════════════ */
+const monthlyData = [
+  {label:'4月',value:782},{label:'5月',value:791},{label:'6月',value:798},
+  {label:'7月',value:804},{label:'8月',value:809},{label:'9月',value:813},
+  {label:'10月',value:817},{label:'11月',value:820},{label:'12月',value:822},
+  {label:'1月',value:823},{label:'2月',value:824},{label:'3月',value:824,highlight:true},
+];
+const appSeries = [
+  {name:'オンライン申請',data:[{label:'10月',value:68},{label:'11月',value:71},{label:'12月',value:74},{label:'1月',value:77},{label:'2月',value:80},{label:'3月',value:82}]},
+  {name:'窓口申請',data:[{label:'10月',value:32},{label:'11月',value:29},{label:'12月',value:26},{label:'1月',value:23},{label:'2月',value:20},{label:'3月',value:18}]},
+];
+const ageSegs = [
+  {label:'65歳以上',value:35,color:'#0B7A34'},
+  {label:'45〜64歳',value:30,color:'#10A840'},
+  {label:'25〜44歳',value:22,color:'#4FC878'},
+  {label:'24歳以下',value:13,color:'#C2ECD0'},
+];
+const prefData = [
+  {pref:'東京都',rate:88.2},{pref:'神奈川',rate:86.5},{pref:'大阪府',rate:85.1},
+  {pref:'愛知県',rate:84.8},{pref:'埼玉県',rate:83.9},{pref:'千葉県',rate:83.2},
+  {pref:'兵庫県',rate:82.7},{pref:'北海道',rate:81.4},
+];
+
+/* ═══════════════════════════════════════════════════════════
+   PREF TABLE
+══════════════════════════════════════════════════════════════ */
+function PrefTable({ data }) {
+  return (
+    <table style={{width:'100%',borderCollapse:'collapse',fontSize:12}}>
+      <thead>
+        <tr style={{borderBottom:'2px solid #E0E0E4'}}>
+          <th style={{textAlign:'left',padding:'4px 8px',color:'#626264',fontWeight:700}}>都道府県</th>
+          <th style={{textAlign:'right',padding:'4px 8px',color:'#626264',fontWeight:700}}>交付率</th>
+          <th style={{textAlign:'left',padding:'4px 8px',color:'#626264',fontWeight:700,width:90}}></th>
+        </tr>
+      </thead>
+      <tbody>
+        {data.map((row,i)=>(
+          <tr key={i} style={{borderBottom:'1px solid #F1F1F4'}}>
+            <td style={{padding:'5px 8px',color:'#333'}}>{row.pref}</td>
+            <td style={{padding:'5px 8px',textAlign:'right',fontFamily:'Noto Sans Mono,monospace',fontWeight:700}}>{row.rate}%</td>
+            <td style={{padding:'5px 8px'}}>
+              <div style={{height:8,borderRadius:4,background:'#EDFAF1',overflow:'hidden'}}>
+                <div style={{height:'100%',width:`${row.rate}%`,background:'#0B7A34',borderRadius:4}}/>
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MAIN DASHBOARD APP
+══════════════════════════════════════════════════════════════ */
+function Dashboard() {
+  const [period, setPeriod] = useState('全期間');
+  const [activePage, setActivePage] = useState(() => localStorage.getItem('da-page') || 'dashboard');
+  const navigate = (p) => { setActivePage(p); localStorage.setItem('da-page', p); };
+
+  const sidebarItems = [
+    {id:'dashboard',label:'概要'},
+    {id:'data',label:'指標一覧'},
+    {id:'charts',label:'グラフ'},
+    {id:'export',label:'データ出力'},
+    {id:'settings',label:'設定'},
+  ];
+
+  return (
+    <div style={{display:'flex',flexDirection:'column',minHeight:'100vh'}}>
+      <DashboardHeader activeNav="dashboard"/>
+      <div style={{display:'flex',flex:1,overflow:'hidden'}}>
+        {/* Sidebar */}
+        <aside style={{width:200,background:'#fff',borderRight:'1px solid #E0E0E4',flexShrink:0,paddingTop:8}}>
+          {sidebarItems.map(item=>(
+            <button key={item.id} onClick={()=>navigate(item.id)} style={{
+              display:'flex',alignItems:'center',gap:10,
+              width:'100%',padding:'9px 16px',fontSize:13,
+              background: activePage===item.id ? '#EDFAF1' : 'transparent',
+              border:'none',
+              borderRight: activePage===item.id ? '3px solid #0B7A34' : '3px solid transparent',
+              color: activePage===item.id ? '#0B7A34' : '#333',
+              fontWeight: activePage===item.id ? 700 : 400,
+              cursor:'pointer',textAlign:'left',
+            }}>
+              <div style={{width:14,height:14,borderRadius:3,background:'currentColor',opacity:.35,flexShrink:0}}/>
+              {item.label}
+            </button>
+          ))}
+        </aside>
+
+        {/* Main */}
+        <main style={{flex:1,overflow:'auto'}}>
+          <FilterBar period={period} onPeriodChange={setPeriod} title="マイナンバーカード交付状況"/>
+
+          <div style={{padding:20,display:'flex',flexDirection:'column',gap:16}}>
+            {/* KPI row */}
+            <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12}}>
+              <KPICard label="交付枚数（累計）" value="8,241" unit="万枚" delta="前月比 +0.2%" deltaPositive highlight color="#0B7A34"/>
+              <KPICard label="交付率" value="98.2" unit="%" delta="前月比 +0.8pt" deltaPositive/>
+              <KPICard label="オンライン申請率" value="82.4" unit="%" delta="前月比 +2.3pt" deltaPositive/>
+              <KPICard label="処理待ち件数" value="1,203" unit="件" delta="前週比 −14.2%" deltaPositive={false}/>
+            </div>
+
+            {/* Charts row */}
+            <div style={{display:'grid',gridTemplateColumns:'2fr 1fr 1fr',gap:12}}>
+              <Card title="月次交付枚数推移" subtitle="2025年4月〜2026年3月（万枚）">
+                <BarChart data={monthlyData} color="#0B7A34" height={130} yLabel="万枚"/>
+              </Card>
+              <Card title="申請方法の推移" subtitle="オンライン vs 窓口（%）">
+                <LineChart series={appSeries} height={130} colors={['#0B7A34','#CCCCCC']}/>
+              </Card>
+              <Card title="年齢層別交付状況">
+                <DonutChart segments={ageSegs} size={90}/>
+              </Card>
+            </div>
+
+            {/* Table + side */}
+            <div style={{display:'grid',gridTemplateColumns:'2fr 1fr',gap:12}}>
+              <Card title="都道府県別交付率（上位8都道府県）" subtitle="2026年3月末時点">
+                <PrefTable data={prefData}/>
+              </Card>
+              <div style={{display:'flex',flexDirection:'column',gap:12}}>
+                <div style={{borderRadius:8,background:'#F1F1F4',border:'1px solid #E0E0E4',padding:'12px 14px'}}>
+                  <div style={{fontWeight:700,marginBottom:4,fontSize:13,color:'#333'}}>お知らせ</div>
+                  <div style={{lineHeight:1.6,color:'#333',fontSize:12}}>
+                    2026年4月1日より、マイナンバーカードの有効期限が一部変更されます。詳細は案内ページをご確認ください。
+                  </div>
+                </div>
+                <div style={{borderRadius:8,background:'#EDFAF1',border:'1px solid #C2ECD0',padding:'12px 14px'}}>
+                  <div style={{fontWeight:700,marginBottom:4,fontSize:13,color:'#0B7A34'}}>目標達成</div>
+                  <div style={{lineHeight:1.6,color:'#333',fontSize:12}}>
+                    2026年3月末時点で交付率98%を達成。目標を0.2pt上回りました。
+                  </div>
+                </div>
+                <Card title="データ更新状況">
+                  {[
+                    {name:'交付枚数',ok:true,date:'2026/03/31',status:'正常'},
+                    {name:'申請件数',ok:true,date:'2026/03/31',status:'正常'},
+                    {name:'地域別データ',ok:false,date:'2026/04/01',status:'更新中'},
+                  ].map((row,i)=>(
+                    <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',fontSize:12,padding:'4px 0',borderBottom:i<2?'1px solid #F1F1F4':'none'}}>
+                      <span style={{color:'#333'}}>{row.name}</span>
+                      <div style={{display:'flex',alignItems:'center',gap:6}}>
+                        <span style={{fontSize:10,color:'#999'}}>{row.date}</span>
+                        <span style={{
+                          fontSize:10,fontWeight:700,padding:'2px 6px',borderRadius:4,
+                          background:row.ok?'#E6F5EC':'#FFF8DC',
+                          color:row.ok?'#115A36':'#A58000',
+                        }}>{row.status}</span>
+                      </div>
+                    </div>
+                  ))}
+                </Card>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Dashboard/>);
+</script>
+</body>
+</html>

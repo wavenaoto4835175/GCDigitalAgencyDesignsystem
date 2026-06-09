@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Cards & KPI" subtitle="KPI standard, KPI highlight, info card, status card" viewport="700x230" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { background: #fff; border-radius: 8px; border: 1px solid #E0E0E4; padding: 14px; }
+.card-title { font-size: 12px; font-weight: 700; color: #000; margin: 0 0 6px; }
+.card-body { font-size: 12px; color: #626264; line-height: 1.6; margin: 0; }
+
+/* KPI card */
+.kpi { display: flex; flex-direction: column; gap: 2px; }
+.kpi-label { font-size: 11px; color: #626264; }
+.kpi-value { font-family: 'Noto Sans Mono', monospace; font-size: 28px; font-weight: 700; color: #000; line-height: 1.1; }
+.kpi-delta { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+.delta-up { color: #197A4B; }
+.delta-dn { color: #626264; }
+
+/* Highlight card */
+.card-highlight { background: #0B7A34; color: #fff; border-color: transparent; }
+.card-highlight .kpi-label { color: rgba(255,255,255,.7); }
+.card-highlight .kpi-value { color: #fff; }
+.card-highlight .delta-up { color: #99F2FF; }
+
+/* Info card */
+.card-info { border-left: 4px solid #0B7A34; }
+.status-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; }
+.badge-success { background: #E6F5EC; color: #115A36; }
+.badge-error   { background: #FDEEEE; color: #CE0000; }
+.badge-neutral { background: #F1F1F4; color: #333; }
+</style>
+</head>
+<body>
+<div class="grid">
+  <!-- KPI standard -->
+  <div>
+    <div class="section">KPI Card</div>
+    <div class="card">
+      <div class="kpi">
+        <div class="kpi-label">マイナンバーカード交付枚数</div>
+        <div class="kpi-value">82,413<span style="font-size:14px;font-weight:400"> 万枚</span></div>
+        <div class="kpi-delta delta-up">▲ 前月比 +2.3%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI highlight -->
+  <div>
+    <div class="section">KPI Highlight</div>
+    <div class="card card-highlight">
+      <div class="kpi">
+        <div class="kpi-label">申請完了率</div>
+        <div class="kpi-value">98.2<span style="font-size:14px;font-weight:400">%</span></div>
+        <div class="kpi-delta delta-up">▲ 前週比 +0.8pt</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info card -->
+  <div>
+    <div class="section">Info Card</div>
+    <div class="card card-info">
+      <p class="card-title">重要なお知らせ</p>
+      <p class="card-body">2024年4月1日より、一部のオンライン手続きの仕様が変更されます。詳細はこちらをご確認ください。</p>
+    </div>
+  </div>
+
+  <!-- Status badges in card -->
+  <div>
+    <div class="section">Status in Card</div>
+    <div class="card" style="display:flex;flex-direction:column;gap:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span>オンライン申請</span>
+        <span class="status-badge badge-success">正常</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span>書類審査</span>
+        <span class="status-badge badge-neutral">処理中</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px">
+        <span>本人確認</span>
+        <span class="status-badge badge-error">要対応</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

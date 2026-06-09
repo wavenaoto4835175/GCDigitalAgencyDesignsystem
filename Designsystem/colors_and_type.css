@@ -1,0 +1,403 @@
+/* ============================================================
+   デジタル庁デザインシステム β版 v2.13.0 — CSS Custom Properties
+   Source: design.digital.go.jp/dads/ (公式ドキュメント準拠)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+Mono:wght@400;700&display=swap');
+
+/* ── Font Families ───────────────────────────────────────── */
+
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Noto Sans Mono', monospace;
+
+  /* Font weight levels (N=400, B=700) */
+  --fw-N: 400; /* @kind font */ /* Normal */
+  --fw-B: 700; /* @kind font */ /* Bold */
+
+  /* ── Font Sizes ─────────────────────────────────────────── */
+  /* Source: typography overview — 14px minimum (footer/constrained only) */
+
+  --fs-14: 14px;   /* 限定使用: フッター・制約領域のみ */
+  --fs-16: 16px;   /* 基準値: 本文・UI */
+  --fs-17: 17px;
+  --fs-18: 18px;
+  --fs-20: 20px;
+  --fs-22: 22px;
+  --fs-24: 24px;
+  --fs-26: 26px;
+  --fs-28: 28px;
+  --fs-32: 32px;
+  --fs-36: 36px;
+  --fs-45: 45px;
+  --fs-48: 48px;
+  --fs-57: 57px;
+  --fs-64: 64px;
+
+  /* ── Line Heights ───────────────────────────────────────── */
+  /* Source: typography overview — 行ボックスの高さ定義 */
+
+  --lh-100: 1; /* @kind font */
+  --lh-120: 1.2; /* @kind font */
+  --lh-130: 1.3; /* @kind font */
+  --lh-140: 1.4; /* @kind font */
+  --lh-150: 1.5; /* @kind font */
+  --lh-160: 1.6; /* @kind font */
+  --lh-170: 1.7; /* @kind font */
+  --lh-175: 1.75; /* @kind font */
+
+  /* ── Letter Spacing ─────────────────────────────────────── */
+
+  --ls-0:    0; /* @kind font */
+  --ls-1pct: 0.01em; /* @kind font */
+  --ls-2pct: 0.02em; /* @kind font */
+
+  /* ── Color Primitives ───────────────────────────────────── */
+
+  /* BRAND — グリーンクロス Green (logo #10A840)
+     Anchored on the corporate logo green; -900 is the darker
+     interactive primary that passes WCAG AA (5.4:1 on white,
+     and supports white text on fills). -700 is the exact logo
+     green, used for hover / accents / large fills. */
+  --color-brand-1200: #052E14;
+  --color-brand-1100: #06401C;
+  --color-brand-1000: #075226;
+  --color-brand-900:  #0B7A34;   /* PRIMARY — text/links/buttons */
+  --color-brand-800:  #0E9038;
+  --color-brand-700:  #10A840;   /* LOGO green — hover / accent / fill */
+  --color-brand-600:  #2DBC5C;
+  --color-brand-500:  #4FC878;
+  --color-brand-400:  #74D494;
+  --color-brand-300:  #9CE0B4;
+  --color-brand-200:  #C2ECD0;
+  --color-brand-100:  #DEF5E6;
+  --color-brand-50:   #EDFAF1;
+  --color-brand-0:    #F5FCF8;
+
+  /* NEUTRAL / SOLID GRAY (14 grades) */
+  --color-neutral-1200: #000000;
+  --color-neutral-900:  #1A1A1A;
+  --color-neutral-800:  #333333;
+  --color-neutral-700:  #4D4D4D;
+  --color-neutral-600:  #666666;
+  --color-neutral-536:  #767676;
+  --color-neutral-500:  #808080;
+  --color-neutral-400:  #999999;
+  --color-neutral-300:  #B3B3B3;
+  --color-neutral-200:  #CCCCCC;
+  --color-neutral-100:  #E5E5E5;
+  --color-neutral-75:   #EBEBEB;
+  --color-neutral-50:   #F2F2F2;
+  --color-neutral-0:    #FFFFFF;
+
+  /* BLUE */
+  --color-blue-1200: #000060;
+  --color-blue-900:  #0017C1;
+  --color-blue-600:  #3460FB;
+  --color-blue-400:  #7096F8;
+  --color-blue-200:  #C5D7FB;
+  --color-blue-50:   #E8F1FE;
+
+  /* LIGHT BLUE */
+  --color-lightblue-1200: #00234B;
+  --color-lightblue-900:  #0055AD;
+  --color-lightblue-600:  #008BF2;
+  --color-lightblue-400:  #57B8FF;
+  --color-lightblue-200:  #C0E4FF;
+  --color-lightblue-50:   #F0F9FF;
+
+  /* CYAN */
+  --color-cyan-1200: #003741;
+  --color-cyan-900:  #006F83;
+  --color-cyan-600:  #00A3BF;
+  --color-cyan-400:  #2BC8E4;
+  --color-cyan-200:  #99F2FF;
+  --color-cyan-50:   #E9F7F9;
+
+  /* GREEN */
+  --color-green-1200: #032213;
+  --color-green-900:  #115A36;
+  --color-green-800:  #197A4B;
+  --color-green-600:  #259D63;
+  --color-green-400:  #51B883;
+  --color-green-200:  #9BD4B5;
+  --color-green-50:   #E6F5EC;
+
+  /* ORANGE */
+  --color-orange-1200: #541E00;
+  --color-orange-900:  #AC3E00;
+  --color-orange-600:  #FB5B01;
+  --color-orange-400:  #FF8D44;
+  --color-orange-200:  #FFC199;
+  --color-orange-50:   #FFEEE2;
+
+  /* RED */
+  --color-red-1200: #620000;
+  --color-red-900:  #CE0000;
+  --color-red-600:  #FE3939;
+  --color-red-400:  #FF7171;
+  --color-red-200:  #FFBBBB;
+  --color-red-50:   #FDEEEE;
+
+  /* YELLOW */
+  --color-yellow-800: #A58000;
+  --color-yellow-600: #D2A400;
+  --color-yellow-400: #FFC700;
+
+  /* LIME (primitive — exact hex in Figma) */
+  --color-lime-900:  #3D5C00;
+  --color-lime-600:  #6EA500;
+  --color-lime-400:  #9DD100;
+  --color-lime-200:  #D4EF99;
+  --color-lime-50:   #F2FAE0;
+
+  /* MAGENTA (primitive — link visited / accent) */
+  --color-magenta-900:  #8C0050;
+  --color-magenta-600:  #D4006E;
+  --color-magenta-400:  #F050A0;
+  --color-magenta-200:  #F9B8D8;
+  --color-magenta-50:   #FDEEF6;
+
+  /* PURPLE (primitive — visited link base) */
+  --color-purple-900:  #4B0082;
+  --color-purple-600:  #7B30D0;
+  --color-purple-400:  #A970E8;
+  --color-purple-200:  #DCC8F8;
+  --color-purple-50:   #F5EFFE;
+
+  /* ── Semantic Colors ─────────────────────────────────────── */
+
+  /* Text */
+  --color-text-body:     #000000;
+  --color-text-label:    #626264;
+  --color-text-disabled: #999999;
+  --color-text-onDark:   #FFFFFF;
+
+  /* Brand / Primary — グリーンクロス Green */
+  --color-primary:        #0B7A34;   /* brand-900 */
+  --color-primary-hover:  #10A840;   /* brand-700 (logo green) */
+  --color-primary-active: #0E9038;   /* brand-800 */
+  --color-primary-bg:     #EDFAF1;   /* brand-50 */
+  --color-primary-border: #C2ECD0;   /* brand-200 */
+
+  /* Link (green default; magenta/purple visited keeps hue distance) */
+  --color-link-default:  #0B7A34;
+  --color-link-visited:  #7B30D0;   /* purple — 緑との色相差を確保 */
+  --color-link-hover:    #10A840;
+
+  /* Backgrounds */
+  --color-bg-page:      #F8F8FB;
+  --color-bg-surface:   #FFFFFF;
+  --color-bg-control:   #F1F1F4;
+  --color-bg-overlay:   rgba(0, 0, 0, 0.4);
+
+  /* Borders */
+  --color-border:        #E0E0E4;
+  --color-border-strong: #CCCCCC;
+  --color-border-focus:  #0B7A34;
+
+  /* Semantic: Success / Error / Warning */
+  --color-success:       #197A4B;
+  --color-success-bg:    #E6F5EC;
+  --color-success-border:#9BD4B5;
+  --color-error:         #CE0000;
+  --color-error-bg:      #FDEEEE;
+  --color-error-border:  #FFBBBB;
+  --color-warning-y:     #A58000;   /* Yellow system */
+  --color-warning-y-bg:  #FFF8DC;
+  --color-warning-o:     #AC3E00;   /* Orange system */
+  --color-warning-o-bg:  #FFEEE2;
+
+  /* Trend / Delta — 指標の増減
+     赤は「真のエラー」専用。指標のマイナス・下降には赤を使わず
+     ニュートラルを用いる（赤の過剰使用を避ける）。 */
+  --color-delta-up:      #197A4B;   /* 望ましい増減のみ緑 */
+  --color-delta-down:    #626264;   /* 下降は中立グレー（赤にしない） */
+  --color-delta-flat:    #767676;
+
+  /* ── Spacing (8px base grid) ─────────────────────────────── */
+
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+  /* ── Corner Radius ───────────────────────────────────────── */
+  /* Source: 角の形状 (corner-shapes) */
+
+  --radius-sm:   4px;    /* R4  — ≤40px 短辺 (chip, tag, badge) */
+  --radius-md:   8px;    /* R8  — 41–119px 短辺 (card, input, button) */
+  --radius-lg:   12px;   /* R12 — ≥120px 短辺 (modal, large panel) */
+  --radius-pill: 9999px; /* Pill — タグ・チップ */
+
+  /* ── Elevation / Shadow ──────────────────────────────────── */
+  /* Source: エレベーション (elevation) */
+
+  --shadow-none: none;
+  --shadow-1: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-2: 0 1px 4px rgba(0,0,0,.08), 0 0 1px rgba(0,0,0,.05);
+  --shadow-3: 0 4px 12px rgba(0,0,0,.08), 0 1px 3px rgba(0,0,0,.06);
+  --shadow-4: 0 8px 24px rgba(0,0,0,.10), 0 2px 6px rgba(0,0,0,.06);
+
+  /* ── Transitions ─────────────────────────────────────────── */
+
+  --transition-fast: 150ms ease-in-out; /* @kind other */
+  --transition-base: 200ms ease-in-out; /* @kind other */
+  --transition-slow: 300ms ease-in-out; /* @kind other */
+
+  /* ── Layout & Breakpoints ────────────────────────────────── */
+  /* Source: Figma v2.13.0 layout grid styles */
+
+  --bp-sm:  767px;    /* 1 Column */
+  --bp-md:  928px;    /* 12 Columns */
+  --bp-lg:  1024px;   /* 12 Columns L-64px */
+  --bp-xl:  1280px;   /* 12 Columns */
+  --bp-2xl: 1440px;   /* 12 Columns / L-352px / R-352px / LR-352px */
+  --bp-3xl: 1920px;   /* 12 Columns */
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPOGRAPHY TOKENS
+   Source: design.digital.go.jp/dads/foundations/typography/
+   Token format: {Style}-{Size}{Weight}-{LineHeight}
+═══════════════════════════════════════════════════════════ */
+
+/* ── Display (Dsp) ─────────────────────────────────────────
+   視覚的インパクト重視のヘッドコピー
+   letter-spacing: 0 / line-height: 140%
+──────────────────────────────────────────────────────────── */
+.Dsp-64B-140 { font-family: var(--font-sans); font-size: 64px; font-weight: var(--fw-B); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Dsp-57B-140 { font-family: var(--font-sans); font-size: 57px; font-weight: var(--fw-B); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Dsp-48B-140 { font-family: var(--font-sans); font-size: 48px; font-weight: var(--fw-B); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Dsp-64N-140 { font-family: var(--font-sans); font-size: 64px; font-weight: var(--fw-N); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Dsp-57N-140 { font-family: var(--font-sans); font-size: 57px; font-weight: var(--fw-N); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Dsp-48N-140 { font-family: var(--font-sans); font-size: 48px; font-weight: var(--fw-N); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+
+/* ── Standard (Std) ────────────────────────────────────────
+   見出し・本文の普遍的テキストスタイル
+   letter-spacing: 0(45px), 1%(36-32px), 2%(26px以下)
+──────────────────────────────────────────────────────────── */
+.Std-45B-140 { font-family: var(--font-sans); font-size: 45px; font-weight: var(--fw-B); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Std-36B-140 { font-family: var(--font-sans); font-size: 36px; font-weight: var(--fw-B); line-height: var(--lh-140); letter-spacing: var(--ls-1pct); }
+.Std-32B-150 { font-family: var(--font-sans); font-size: 32px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-1pct); }
+.Std-28B-150 { font-family: var(--font-sans); font-size: 28px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-1pct); }
+.Std-26B-150 { font-family: var(--font-sans); font-size: 26px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-24B-150 { font-family: var(--font-sans); font-size: 24px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-22B-150 { font-family: var(--font-sans); font-size: 22px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-20B-150 { font-family: var(--font-sans); font-size: 20px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-18B-160 { font-family: var(--font-sans); font-size: 18px; font-weight: var(--fw-B); line-height: var(--lh-160); letter-spacing: var(--ls-2pct); }
+.Std-17B-170 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-B); line-height: var(--lh-170); letter-spacing: var(--ls-2pct); }
+.Std-16B-170 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-170); letter-spacing: var(--ls-2pct); }
+.Std-16B-175 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-175); letter-spacing: var(--ls-2pct); }
+.Std-45N-140 { font-family: var(--font-sans); font-size: 45px; font-weight: var(--fw-N); line-height: var(--lh-140); letter-spacing: var(--ls-0); }
+.Std-36N-140 { font-family: var(--font-sans); font-size: 36px; font-weight: var(--fw-N); line-height: var(--lh-140); letter-spacing: var(--ls-1pct); }
+.Std-32N-150 { font-family: var(--font-sans); font-size: 32px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-1pct); }
+.Std-28N-150 { font-family: var(--font-sans); font-size: 28px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-1pct); }
+.Std-26N-150 { font-family: var(--font-sans); font-size: 26px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-24N-150 { font-family: var(--font-sans); font-size: 24px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-22N-150 { font-family: var(--font-sans); font-size: 22px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-20N-150 { font-family: var(--font-sans); font-size: 20px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+.Std-18N-160 { font-family: var(--font-sans); font-size: 18px; font-weight: var(--fw-N); line-height: var(--lh-160); letter-spacing: var(--ls-2pct); }
+.Std-17N-170 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-N); line-height: var(--lh-170); letter-spacing: var(--ls-2pct); }
+.Std-16N-170 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-170); letter-spacing: var(--ls-2pct); }
+.Std-16N-175 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-175); letter-spacing: var(--ls-2pct); }
+
+/* ── Dense (Dns) ───────────────────────────────────────────
+   管理画面・業務システム向け高密度スタイル
+   letter-spacing: 0 / line-height: 120% or 130%
+──────────────────────────────────────────────────────────── */
+.Dns-17B-130 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-B); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-17B-120 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-B); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+.Dns-16B-130 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-16B-120 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+.Dns-14B-130 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-B); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-14B-120 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-B); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+.Dns-17N-130 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-N); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-17N-120 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-N); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+.Dns-16N-130 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-16N-120 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+.Dns-14N-130 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-N); line-height: var(--lh-130); letter-spacing: var(--ls-0); }
+.Dns-14N-120 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-N); line-height: var(--lh-120); letter-spacing: var(--ls-0); }
+
+/* ── Oneline (Oln) ─────────────────────────────────────────
+   UIパーツ向け1行展開スタイル
+   letter-spacing: 2% / line-height: 100%
+──────────────────────────────────────────────────────────── */
+.Oln-17B-100 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-B); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+.Oln-16B-100 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+.Oln-14B-100 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-B); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+.Oln-17N-100 { font-family: var(--font-sans); font-size: 17px; font-weight: var(--fw-N); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+.Oln-16N-100 { font-family: var(--font-sans); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+.Oln-14N-100 { font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-N); line-height: var(--lh-100); letter-spacing: var(--ls-2pct); }
+
+/* ── Mono ──────────────────────────────────────────────────
+   コード系コンテンツ向け等幅フォント
+   letter-spacing: 0 / line-height: 150%
+──────────────────────────────────────────────────────────── */
+.Mono-17B-150 { font-family: var(--font-mono); font-size: 17px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+.Mono-16B-150 { font-family: var(--font-mono); font-size: 16px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+.Mono-14B-150 { font-family: var(--font-mono); font-size: 14px; font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+.Mono-17N-150 { font-family: var(--font-mono); font-size: 17px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+.Mono-16N-150 { font-family: var(--font-mono); font-size: 16px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+.Mono-14N-150 { font-family: var(--font-mono); font-size: 14px; font-weight: var(--fw-N); line-height: var(--lh-150); letter-spacing: var(--ls-0); }
+
+/* ═══════════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-N);
+  line-height: var(--lh-170);
+  color: var(--color-text-body);
+  background-color: var(--color-bg-page);
+  letter-spacing: var(--ls-2pct);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Heading defaults (using Std token conventions) */
+h1 { @extend .Std-32B-150; }
+h2 { font-size: var(--fs-28); font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-1pct); }
+h3 { font-size: var(--fs-24); font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+h4 { font-size: var(--fs-20); font-weight: var(--fw-B); line-height: var(--lh-150); letter-spacing: var(--ls-2pct); }
+h5 { font-size: var(--fs-18); font-weight: var(--fw-B); line-height: var(--lh-160); letter-spacing: var(--ls-2pct); }
+h6 { font-size: var(--fs-16); font-weight: var(--fw-B); line-height: var(--lh-170); letter-spacing: var(--ls-2pct); }
+
+p { line-height: var(--lh-170); margin: 0 0 1em; }
+
+/* Links: 下線必須・青/紫の伝統的な色使い */
+a {
+  color: var(--color-link-default);
+  text-decoration: underline;
+  transition: color var(--transition-fast);
+}
+a:hover   { color: var(--color-link-hover); }
+a:visited { color: var(--color-link-visited); }
+
+/* Code */
+code, kbd, samp {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-bg-control);
+  border-radius: var(--radius-sm);
+  padding: 0.1em 0.3em;
+}
+pre {
+  font-family: var(--font-mono);
+  background: var(--color-bg-control);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  overflow-x: auto;
+  line-height: var(--lh-150);
+}

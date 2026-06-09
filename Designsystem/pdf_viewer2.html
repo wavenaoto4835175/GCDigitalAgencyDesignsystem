@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>body{margin:0;background:#666;} canvas{display:block;margin:10px auto;}</style>
+<script src="https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+window.currentPage = 1;
+window.pdf = null;
+async function renderPage(n) {
+  const page = await window.pdf.getPage(n);
+  const vp = page.getViewport({scale: 1.2});
+  const c = document.getElementById('c');
+  c.width = vp.width; c.height = vp.height;
+  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  window.currentPage = n;
+  document.title = `Page ${n}`;
+}
+async function main() {
+  const resp = await fetch('uploads/20260331_resources_dashboard-guidebook_guidebook_02.pdf');
+  const buf = await resp.arrayBuffer();
+  window.pdf = await pdfjsLib.getDocument({data: buf}).promise;
+  document.title = `Loaded: ${window.pdf.numPages} pages`;
+  await renderPage(1);
+}
+main();
+</script>
+</body>
+</html>

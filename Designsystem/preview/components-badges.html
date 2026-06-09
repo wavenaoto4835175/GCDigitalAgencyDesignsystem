@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- @dsCard group="Components" name="Badges, Chips & Banners" subtitle="Status badges, filter chips, tags, notification banners" viewport="700x300" -->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+body { margin: 0; padding: 16px; background: #F8F8FB; font-family: 'Noto Sans JP', sans-serif; }
+.section { font-size: 10px; font-weight: 700; color: #4D4D4D; letter-spacing: .08em; text-transform: uppercase; margin: 12px 0 6px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+.chip  { display: inline-flex; align-items: center; font-size: 12px; font-weight: 400; padding: 4px 12px; border-radius: 9999px; gap: 4px; white-space: nowrap; }
+
+/* Status badges */
+.b-success  { background: #E6F5EC; color: #115A36; }
+.b-error    { background: #FDEEEE; color: #CE0000; }
+.b-warning  { background: #FFF8DC; color: #A58000; }
+.b-info     { background: #EDFAF1; color: #0B7A34; }
+.b-neutral  { background: #F1F1F4; color: #333333; }
+
+/* Chips */
+.c-default  { background: #F1F1F4; color: #333; border: 1px solid #CCCCCC; }
+.c-selected { background: #0B7A34; color: #fff; }
+.c-blue     { background: #EDFAF1; color: #0B7A34; border: 1px solid #C2ECD0; }
+
+/* Tags */
+.tag { display: inline-flex; align-items: center; font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; }
+
+/* Notification banners */
+.banner { border-radius: 8px; padding: 10px 14px; font-size: 13px; display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.banner-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.banner-text { line-height: 1.5; }
+.banner-title { font-weight: 700; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+
+<div class="section">Status Badges</div>
+<div class="row">
+  <span class="badge b-success">完了</span>
+  <span class="badge b-error">エラー</span>
+  <span class="badge b-warning">注意</span>
+  <span class="badge b-info">情報</span>
+  <span class="badge b-neutral">処理中</span>
+  <span class="badge b-neutral">下書き</span>
+</div>
+
+<div class="section">Filter Chips</div>
+<div class="row">
+  <span class="chip c-selected">全期間</span>
+  <span class="chip c-default">2024年度</span>
+  <span class="chip c-default">2023年度</span>
+  <span class="chip c-default">2022年度</span>
+</div>
+<div class="row">
+  <span class="chip c-blue">東京都</span>
+  <span class="chip c-blue">大阪府</span>
+  <span class="chip c-blue">愛知県</span>
+  <span class="chip c-default">+ 他44件</span>
+</div>
+
+<div class="section">Tags</div>
+<div class="row">
+  <span class="tag" style="color:#0B7A34;border-color:#C2ECD0;background:#EDFAF1">DX</span>
+  <span class="tag" style="color:#115A36;border-color:#9BD4B5;background:#E6F5EC">マイナンバー</span>
+  <span class="tag" style="color:#333;border-color:#CCCCCC;background:#F2F2F2">行政手続き</span>
+  <span class="tag" style="color:#AC3E00;border-color:#FFC199;background:#FFEEE2">要対応</span>
+</div>
+
+<div class="section">Notification Banners</div>
+<div class="banner" style="background:#EDFAF1;color:#0B7A34">
+  <div class="banner-icon">ℹ</div>
+  <div class="banner-text"><div class="banner-title">お知らせ</div>システムメンテナンスのため、4月5日（金）22:00〜翌6:00 は一部機能が停止します。</div>
+</div>
+<div class="banner" style="background:#E6F5EC;color:#115A36">
+  <div class="banner-icon">✓</div>
+  <div class="banner-text"><div class="banner-title">申請が完了しました</div>受付番号: 2024-04-001234</div>
+</div>
+<div class="banner" style="background:#FDEEEE;color:#CE0000">
+  <div class="banner-icon">!</div>
+  <div class="banner-text"><div class="banner-title">入力エラー</div>必須項目が未入力です。確認してください。</div>
+</div>
+</body></html>
